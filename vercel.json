@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/point-calculator",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/point-calculator/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

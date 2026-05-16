@@ -1,0 +1,8 @@
+{
+  "name": "pendle-point-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node dev-server.js 4173"
+  }
+}

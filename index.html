@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pendle Data - Point Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>pendledata</span>
+      </div>
+
+      <section class="side-section">
+        <h2>Point Type Filter</h2>
+        <p id="typeSummary" class="muted">Loading point types...</p>
+        <label class="field">
+          <span>Point type</span>
+          <input id="searchInput" type="search" placeholder="Search point type">
+        </label>
+        <select id="pointType">
+          <option value="">Loading...</option>
+        </select>
+      </section>
+
+      <section class="control-panel">
+        <div class="panel-title">
+          <h2>Simulation Parameters</h2>
+          <small>Applies to all selected markets</small>
+        </div>
+        <label class="field full">
+          <span>Single market input</span>
+          <input id="globalAmount" type="number" min="0" step="1" value="1000">
+        </label>
+        <div class="two-col">
+          <label class="field">
+            <span>Slippage %</span>
+            <input id="slippage" type="number" min="0" step="0.1" placeholder="Auto">
+          </label>
+          <label class="field">
+            <span>Underlying $/YT</span>
+            <input id="underlyingPrice" type="number" min="0" step="0.01" value="1">
+          </label>
+        </div>
+        <label class="field">
+          <span>YT fee %</span>
+          <input id="ytFee" type="number" min="0" step="0.1" value="5">
+        </label>
+      </section>
+
+      <nav id="marketList" class="market-list" aria-label="Markets"></nav>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div></div>
+        <div class="top-actions">
+          <button type="button" id="backHome">Back Home</button>
+          <button type="button" id="refreshMarket">Refresh Market</button>
+          <button type="button" id="shareButton" class="share-btn">Share X</button>
+        </div>
+      </header>
+
+      <section class="assumption-header">
+        <div class="title-row">
+          <h1 id="assumptionTitle">Point Valuation Assumptions</h1>
+          <button class="round-close" type="button" aria-label="Close">x</button>
+        </div>
+        <div class="note-row">
+          <p>Valuation estimate, not an official forecast. FDV, distribution, and total points determine the point value.</p>
+          <button id="openRules" type="button">Rule Settings</button>
+        </div>
+        <div class="summary-grid">
+          <div>
+            <span>Current point</span>
+            <strong id="currentPoint">-</strong>
+          </div>
+          <div>
+            <span>Involved points</span>
+            <strong id="involvedPoints">0</strong>
+          </div>
+          <div>
+            <span>Current seasons</span>
+            <strong id="currentSeasons">0</strong>
+          </div>
+          <div>
+            <span>Extra sources</span>
+            <strong id="extraSources">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="snapshot">
+        <h2>Snapshot Configuration</h2>
+        <div id="snapshotList"></div>
+      </section>
+
+      <section class="markets-section">
+        <div class="section-heading">
+          <h2 id="marketHeading">Markets</h2>
+          <p>Each row shows market summary, cost, underlying yield, point value, and estimated result.</p>
+        </div>
+        <div class="table-head">
+          <span>Market</span>
+          <span>Market Data / Base</span>
+          <span>Point Output / Valuation</span>
+        </div>
+        <div id="marketRows" class="market-rows"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="ruleModal" class="modal-backdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="ruleTitle">
+      <header>
+        <div>
+          <strong id="ruleTitle">Rule Settings</strong>
+          <small>Edit season valuation and optional bonus point sources.</small>
+        </div>
+        <button id="closeRules" type="button" aria-label="Close">x</button>
+      </header>
+      <div id="seasonEditor" class="season-editor"></div>
+      <div class="extra-source-toolbar">
+        <button id="addReferral" type="button">Add Referral +10%</button>
+        <button id="addBooster" type="button">Add Booster +10%</button>
+      </div>
+      <div id="sourceEditor" class="source-editor"></div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

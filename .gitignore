@@ -1,0 +1,7 @@
+.git/
+_git_repo/
+node_modules/
+.vercel/
+.env
+.env.*
+*.log
